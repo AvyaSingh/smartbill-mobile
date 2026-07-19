@@ -1,13 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '../theme';
 
-export function BrandLogo({ compact = false }: { compact?: boolean }) {
+export function BrandLogo({ compact = false, inverse = false }: { compact?: boolean; inverse?: boolean }) {
   return (
     <View style={styles.row}>
       <View style={[styles.mark, compact && styles.markCompact]}><Text style={styles.s}>S</Text></View>
       <View>
-        <Text style={[styles.name, compact && styles.nameCompact]}>SmartBill</Text>
-        {!compact && <Text style={styles.erp}>ERP</Text>}
+        <Text style={[styles.name, compact && styles.nameCompact, inverse && styles.nameInverse]}>SmartBill</Text>
+        {!compact && <Text style={[styles.erp, inverse && styles.erpInverse]}>ERP</Text>}
       </View>
     </View>
   );
@@ -20,5 +20,7 @@ const styles = StyleSheet.create({
   s: { color: '#fff', fontSize: 28, fontWeight: '900', transform: [{ rotate: '-8deg' }] },
   name: { fontSize: 27, fontWeight: '800', color: colors.navy },
   nameCompact: { fontSize: 20 },
+  nameInverse: { color: '#FFFFFF' },
   erp: { color: colors.primary, fontSize: 14, fontWeight: '700', letterSpacing: 4 },
+  erpInverse: { color: '#AAB9FF' },
 });

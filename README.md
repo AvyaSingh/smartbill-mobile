@@ -4,11 +4,11 @@ Expo React Native client for Android/iOS phones and tablets. It connects to the 
 
 ## Run
 
-1. Copy `.env.example` to `.env` and set `EXPO_PUBLIC_API_URL`.
-2. Start the Spring Boot API on port `8081`.
+1. For local development, leave `EXPO_PUBLIC_API_URL` unset so the app can use the Expo development host automatically.
+2. Start the Spring Boot API on port `8085`.
 3. Run `npm start`, then open the app with Expo Go or an emulator.
 
-Android Emulator can use `http://10.0.2.2:8081`. A physical phone/tablet must use the computer's LAN IP and both devices must be on the same network.
+The API always uses port `8085`; port `8081` belongs to Expo/Metro and is not the backend API. An Android emulator falls back to `http://10.0.2.2:8085`. A physical phone/tablet and computer must be on the same network. Set `EXPO_PUBLIC_API_URL` only when automatic detection is unsuitable or when using a hosted API.
 
 When backend `app.otp.log-to-console=true`, the OTP request response includes `developmentOtp` and the verification screen shows a tap-to-fill development OTP card. Production config defaults this flag to `false`, so the OTP is never returned to the app.
 
